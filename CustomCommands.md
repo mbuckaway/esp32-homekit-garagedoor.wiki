@@ -1,3 +1,0 @@
-# Custom commands
-
-Using the EspBluFi app, you can select custom
