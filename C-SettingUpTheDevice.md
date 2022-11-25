@@ -2,7 +2,11 @@
 
 ## The Easy Way: Flashing a Release
 
-If you use the same set of defaults as described above (pin assignments, BluFi support, etc.), you can download a release package and flash the code without having to build it yourself.
+If you use the same set of defaults as described above (pin assignments, BluFi support, etc.), you can download a release package and flash the code without having to build it yourself. The flash.sh script is included with the release package.
+
+This does require the ESP-IDF sdk to be installed as it uses the IDF esptool.py flash the code.
+
+Releases can be found [HERE](https://github.com/mbuckaway/esp32-homekit-garagedoor/releases)
 
 ## Building the Code
 
@@ -27,8 +31,11 @@ idf.py monitor
 ```
 
 ## Setting up the Device
-The easiest way to setup Homekit is to use the USB cable and the ESP-IDF monitor. This allows you to see the QR code generated in the log. Unlike production Homekit devices, there is no way to autoprivision the WIFI password through homekit. While it is possible, it requires a Homekit license from Apple and the MFi from Espressif. For home use, the hard coded WIFI credentials is usually good enough.
 
-With the monitor running, you will get a screen full of data and a QR code. The first QR code is for homekit. If you mess up anything, hold the boot button down for 10 seconds to wipe the configuration, and start over. Open the Homekit app on your iPhone, and add an accessory. Scan the first QR code with Home app, and it should find the GarageDoor accessory. At this point, it's fairly quick to add the accessory. Because of all the different sensors in this device, it's a good idea to use "separate tiles" to display them. Open the setting for the garage door item in the Home app, and select the separate files item.
+The easiest way to setup Homekit is to use the USB cable and the ESP-IDF monitor. This allows you to see the QR code generated in the log. Unlike production Homekit devices, there is no way to autoprivision the WIFI password through homekit. While it is possible, it requires a Homekit license from Apple and the MFi from Espressif. For home use, use the BluFi app to set the WIFI credentials.
+
+add text here about using the BluFi app
+
+With the IDF monitor running, you will get a screen full of data and a QR code. The first QR code is for homekit. If you mess up anything, hold the boot button down for 10 seconds to wipe the configuration or use a custom command hapreset for BluFi, and start over. Open the Homekit app on your iPhone, and add an accessory. Scan the first QR code with Home app, and it should find the GarageDoor accessory. At this point, it's fairly quick to add the accessory. Because of all the different sensors in this device, it's a good idea to use "separate tiles" to display them. Open the setting for the garage door item in the Home app, and select the separate files item.
 
 That is it. You can now use the Home app or Siri to control the device. The default names are ESP "item name". You can change them on your Home app.
